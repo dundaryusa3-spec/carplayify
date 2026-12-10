@@ -17,10 +17,10 @@ jobs:
 
       - name: Download ldid and IPA
         run: |
-          sudo apt-get update && sudo apt-get install -y ldid unzip zip curl || true
-          
+          curl -fL -o ${{ github.workspace }}/ldid https://github.com
+          chmod +x ${{ github.workspace }}/ldid
+
           IPA_URL=$(echo "${{ github.event.inputs.ipa }}" | xargs)
-          echo "Downloading IPA from: $IPA_URL"
           curl -fL -o ${{ github.workspace }}/app.ipa "$IPA_URL"
 
       - name: Resign with entitlements
@@ -28,7 +28,7 @@ jobs:
           mkdir -p ${{ github.workspace }}/ipa
           unzip -q ${{ github.workspace }}/app.ipa -d ${{ github.workspace }}/ipa
 
-          ldid -S${{ github.workspace }}/ents.plist -M ${{ github.workspace }}/ipa/Payload/*.app
+          ${{ github.workspace }}/ldid -S${{ github.workspace }}/ents.plist -M ${{ github.workspace }}/ipa/Payload/*.app
 
           cd ${{ github.workspace }}/ipa
           zip -qr ${{ github.workspace }}/App.ipa Payload
