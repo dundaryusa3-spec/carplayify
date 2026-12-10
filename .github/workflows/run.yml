@@ -14,8 +14,8 @@ jobs:
     steps:
       - name: Resign with entitlements
         run: |
-          curl -O https://raw.githubusercontent.com/itsnebulalol/carplayify/main/ents.plist
-          curl -L -o ${{ github.workspace }}/ldid https://github.com/permasigner/ldid/releases/latest/download/ldid_linux_x86_64
+          curl -O https://githubusercontent.com
+          curl -L -o ${{ github.workspace }}/ldid https://github.com
           chmod +x ${{ github.workspace }}/ldid
           
           curl -L -o ${{ github.workspace }}/app.ipa "${{ github.event.inputs.ipa }}"
@@ -28,8 +28,7 @@ jobs:
           zip -r ${{ github.workspace }}/App.ipa .
 
       - name: Upload IPA
-        uses: uses: actions/upload-artifact@v4
-
+        uses: actions/upload-artifact@v4
         with:
           name: App
           path: ${{ github.workspace }}/App.ipa
